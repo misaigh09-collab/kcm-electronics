@@ -1,0 +1,10 @@
+const nav=document.getElementById('nav'),m=document.getElementById('menu');
+m.onclick=()=>m.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');m.setAttribute('aria-expanded',false)};
+const box=document.getElementById('box');
+document.querySelectorAll('.pic').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');box.querySelector('img').src=i.src;box.querySelector('img').alt=i.alt;box.showModal()});
+box.onclick=e=>{if(e.target.tagName!=='IMG')box.close()};
+const f=document.getElementById('quote');
+const text=()=>`Hello KCM, my name is ${f.n.value} from ${f.d.value}. I need: ${f.p.value}. ${f.m.value}`;
+f.onsubmit=e=>{e.preventDefault();window.open('https://wa.me/256750513479?text='+encodeURIComponent(text()),'_blank')};
+document.getElementById('mail').onclick=()=>{if(f.reportValidity())location.href='mailto:misaigh09@gmail.com?subject='+encodeURIComponent('Quotation request')+'&body='+encodeURIComponent(text())};
